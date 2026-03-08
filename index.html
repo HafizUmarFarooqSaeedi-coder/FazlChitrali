@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chitrali Welfare Trust - A global charity empowering communities through medical aid, food distribution, and social support.">
+    <title>Chitrali Welfare Trust</title>
+    <!-- Modern Web Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="ltr">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="images/chitrali_logo_1772933375736.png" alt="Chitrali Logo" class="logo">
+            <h1 class="brand-name" data-i18n="brand_name">Chitrali Welfare Trust</h1>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#home" data-i18n="nav_home">Home</a>
+            <a href="#about" data-i18n="nav_about">About Us</a>
+            <a href="#gallery" data-i18n="nav_gallery">Our Work</a>
+            <a href="#contact" data-i18n="nav_contact">Contact</a>
+            
+            <div class="lang-selector">
+                <i class="fas fa-language"></i>
+                <select id="language-switcher" onchange="changeLanguage()">
+                    <option value="en">English</option>
+                    <option value="ur">اردو</option>
+                </select>
+            </div>
+
+            <button class="donate-btn pulse" onclick="openDonateModal()">
+                <i class="fas fa-globe"></i> <span data-i18n="nav_donate">Donate Now</span>
+            </button>
+        </div>
+        <div class="mobile-menu" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2 data-i18n="hero_title" class="fade-in-up">Bringing Hope to the Helpless</h2>
+            <p data-i18n="hero_subtitle" class="fade-in-up delay">Join Chitrali Welfare Trust in our mission to uplift communities, provide essential relief, and build a brighter future for those in need across Pakistan and worldwide.</p>
+            <button class="hero-donate-btn fade-in-up delay-more" onclick="openDonateModal()">
+                <i class="fas fa-hand-holding-heart"></i> <span data-i18n="hero_donate_btn">Make a Global Impact</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <div class="about-text glassmorphism">
+                <div class="about-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 data-i18n="about_title">Who We Are</h3>
+                <p data-i18n="about_desc">Chitrali Welfare Trust is an international non-profit organization dedicated to fostering human development and alleviating poverty. With deep roots in Pakistan and a global vision, we strive to provide medical aid, food distribution, and social support to vulnerable populations everywhere.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery / Relief Scenes -->
+    <section id="gallery" class="gallery-section">
+        <div class="section-header">
+            <h3 class="section-title" data-i18n="gallery_title">Our Relief Efforts</h3>
+            <div class="title-underline"></div>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="images/relief_scene_1_1772933390123.png" alt="Food & Supply Distribution">
+                <div class="overlay">
+                    <p data-i18n="gallery_desc_1">Food & Supply Distribution</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/relief_scene_2_1772933406630.png" alt="Medical Camps & Childcare">
+                <div class="overlay">
+                    <p data-i18n="gallery_desc_2">Medical Camps & Childcare</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Donation Section -->
+    <section class="global-donation" id="donate">
+        <div class="donation-banner glassmorphism-dark">
+            <h3 data-i18n="donate_title">Support Us from Anywhere in the World</h3>
+            <p data-i18n="donate_desc">Whether you are in Pakistan or abroad, your contribution saves lives. Click the global icon below to start depositing your donations securely.</p>
+            
+            <div class="global-icon-wrapper pulse-fast" onclick="openDonateModal()">
+                <div class="global-icon">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+            </div>
+            
+            <p class="click-to-donate" data-i18n="click_globe">Click the globe to donate globally</p>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="footer">
+        <div class="footer-content">
+            <div class="contact-info">
+                <h4 data-i18n="contact_title">Contact Us</h4>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <p style="direction: ltr;">+92 306 5037327</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>hafizumarfarooqsaeedi5037@gmail.com</p>
+                </div>
+            </div>
+            <div class="footer-logo">
+                <img src="images/chitrali_logo_1772933375736.png" alt="Chitrali Trust Logo">
+                <p data-i18n="footer_brand">Chitrali Welfare Trust &copy; 2026. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Donation Modal -->
+    <div id="donateModal" class="modal">
+        <div class="modal-backdrop" onclick="closeDonateModal()"></div>
+        <div class="modal-content glassmorphism">
+            <div class="modal-header">
+                <h2 data-i18n="modal_title">Make a Donation</h2>
+                <span class="close-btn" onclick="closeDonateModal()"><i class="fas fa-times"></i></span>
+            </div>
+            <div class="modal-body">
+                <form id="donationForm" onsubmit="processDonation(event)">
+                    <div class="form-group">
+                        <label data-i18n="modal_name">Full Name</label>
+                        <input type="text" id="donorName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="modal_email">Email Address</label>
+                        <input type="email" id="donorEmail" required placeholder="example@mail.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-i18n="modal_currency">Currency & Amount</label>
+                        <div class="amount-group">
+                            <select id="currency" class="currency-select">
+                                <option value="PKR">PKR (Rs)</option>
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="GBP">GBP (£)</option>
+                            </select>
+                            <input type="number" id="donorAmount" required placeholder="1000" min="1">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-i18n="modal_method">Payment Method</label>
+                        <select required id="paymentMethod" class="full-width-select">
+                            <option value="" disabled selected>Select a method</option>
+                            <optgroup label="Pakistani Banks">
+                                <option value="hbl">HBL (Habib Bank Limited)</option>
+                                <option value="meezan">Meezan Bank</option>
+                                <option value="allied">Allied Bank</option>
+                                <option value="easypaisa">Easypaisa</option>
+                                <option value="jazzcash">JazzCash</option>
+                            </optgroup>
+                            <optgroup label="International">
+                                <option value="credit">Credit / Debit Card</option>
+                                <option value="paypal">PayPal</option>
+                                <option value="wire">Bank Wire Transfer</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-donation-btn">
+                        <i class="fas fa-lock"></i> <span data-i18n="modal_submit">Donate Securely</span>
+                    </button>
+                </form>
+
+                <div id="successMessage" class="success-message hidden">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 data-i18n="modal_success">Thank you for your generous donation!</h3>
+                    <p data-i18n="modal_success_desc">Your contribution will help us continue our mission. A receipt has been sent to your email.</p>
+                    <button class="submit-donation-btn" onclick="closeDonateModal()" style="margin-top:20px;" data-i18n="modal_close_btn">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
